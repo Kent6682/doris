@@ -1,6 +1,7 @@
 # 網站首頁：1 各科學習、2 歷屆試題。加新科目改 SUB；題本由 paper.py 讀 pages.json 自動列出。
 import orig,paper
-YEARS=range(115,105,-1)
+YEARS=[115,114,113,112,111,'111s',110,109,108,107,106,105,104,103,102]
+YN=lambda y:'111 參考' if y=='111s' else f'{y} 年'
 # 科目：(名稱, 已完成的單元 HTML, [準備中的單元])
 def ready():
     return f'''<div class="rdy"><a class="rm" href="#history"><span class="tb" data-src="3-0"></span><span class="rt2"><small>歷史　八年級</small><strong>中國史</strong><span>12 課，有地圖、時間線和三個必記</span></span></a><p class="rl"><a href="#history">開始讀</a><a href="#quiz">單元練習</a><a href="#keys">關鍵字速查</a><a href="#dynasty">改朝換代</a><a href="#exam">考題分析</a></p></div>'''
@@ -10,9 +11,9 @@ def subs():
     return ''.join(f'<article class="sb{" has" if h else ""}"><h3>{n}</h3>{h}<ul>'+''.join(f'<li>{p}<span>準備中</span></li>' for p in ps)+'</ul></article>' for n,h,ps in SUB)
 # 歷屆試題：(年度, 科目) → 按鈕 HTML；沒有的就是空位
 def papers():
-    PAPER={k:f'<a class="pon" href="#p{pid}" data-p="{pid}"><span>寫整份考卷</span><small>{n} 題</small></a>' for k,(pid,n,_) in paper.P.items()}
+    PAPER={k:f'<a class="pon" href="#p{pid}" data-p="{pid}" data-n="{YN(k[0])}{k[1]}"><span>寫整份考卷</span><small>{n} 題</small></a>' for k,(pid,n,_) in paper.P.items()}
     S=['社會','國文','英語','數學','自然']
-    rows=''.join(f'<tr><th scope="row">{y} 年</th>'+''.join(f'<td><span class="sn">{s}</span>{PAPER.get((y,s)) or "<span class=slot><i>還沒放上</i></span>"}</td>' for s in S)+'</tr>' for y in YEARS)
+    rows=''.join(f'<tr><th scope="row">{YN(y)}</th>'+''.join(f'<td><span class="sn">{s}</span>{PAPER.get((y,s)) or "<span class=slot><i>還沒放上</i></span>"}</td>' for s in S)+'</tr>' for y in YEARS)
     return f'<table class="ytb"><thead><tr><th scope="col">年度</th>'+''.join(f'<th scope="col">{s}</th>' for s in S)+f'</tr></thead><tbody>{rows}</tbody></table>'
 def html():
     return f'''<section class="view on" id="v-home" data-title="首頁"><header class="hero hm"><div><h1>會考複習</h1><p class="lead">平常照單元讀和練習，考前挑一個年度寫整份考卷。</p><p class="cta"><a href="#subjects">各科學習</a><a href="#papers">歷屆試題</a><a class="cont" hidden></a></p></div><p class="cd"><span>距離 116 年會考</span><strong id="cd"></strong><small>2027 年 5 月 15、16 日</small></p></header>

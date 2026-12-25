@@ -1,16 +1,16 @@
 # 歷屆試題：一年一科一份考卷。原版頁面在 p/<年>-<科>-<頁>.webp（qtool/pages.py 產生），資料在 p/<年>-<科>.js
 import json,sol,orig
-SUBJ={'soc':('社會','社會科',70)}   # 代碼：(表格欄名, 全名, 分鐘)
+SUBJ={'soc':('社會','社會科',70),'nat':('自然','自然科',70)}   # 代碼：(表格欄名, 全名, 分鐘)
+LB={'111s':'111 年國中教育會考參考試題本',102:'102 年試辦國中教育會考'}
 PG=json.load(open('pages.json'))      # {"115-soc":[{w,h,q:[[題號,在頁面上的高度%],..]},..]}
 def build():
     P={}
     for pid,pages in PG.items():
-        y,c=pid.split('-');y=int(y);name,full,mins=SUBJ[c];K=orig.KEY[str(y)][name]
-        S=sol.load(y) if c=='soc' else {}
-        nums=[q[0] for p in pages for q in p['q']];assert sorted(nums)==list(range(1,len(K)+1)),(pid,len(nums))
+        ys,c=pid.split('-');y=int(ys) if ys.isdigit() else ys;name,full,mins=SUBJ[c];K=sol.key(y,c);S=sol.load(y,c)
+        nums=[q[0] for p in pages for q in p['q']];assert nums==list(range(1,len(K)+1)),(pid,nums)
         q={n:S.get(n) or {'k':K[n-1]} for n in range(1,len(K)+1)}
-        d=dict(id=pid,y=y,s=name,f=full,min=mins,n=len(K),pages=pages,src=orig.URL.get(y,''),ans=orig.ANS.get(y,''),q=q)
-        if y==106: d['note']='題本上的粉紅色字是官方檔案原本的浮水印。'
+        d=dict(id=pid,y=y,lb=LB.get(y,f'{y} 年國中教育會考'),s=name,f=full,min=mins,n=len(K),pages=pages,src=orig.URL.get(y,orig.HOME) if c=='soc' else orig.HOME,ans=orig.ANS.get(y,orig.HOME),q=q)
+        if y==106 and c=='soc': d['note']='題本上的粉紅色字是官方檔案原本的浮水印。'
         open(f'../p/{pid}.js','w').write('paper('+json.dumps(d,ensure_ascii=False,separators=(',',':')).replace('},"','},\n"')+');\n')
         P[(y,name)]=(pid,len(K),sum('w' in v for v in q.values()))
     return P
