@@ -72,7 +72,7 @@ def html(i,ic,EX):
         for y,e,d,x in ev:
             b=''
             for r in x.split():
-                assert ok[r]==i,(r,i);used.add(r);b+=f'<a class="tk2" href="#quiz" data-les="{i}">{r.split("-")[0]} 年考過</a>'
+                assert ok[r]==i,(r,i);used.add(r);b+=f'<a class="tk2" href="#l{i}" data-q="{r}">{r.split("-")[0]} 年考過</a>'
             w=when(y);li+=f'<li{" class=ke" if x else ""}{"" if w is None else f" data-t={w:.2f}"}><b class="ty">{y}</b><div><strong>{e}</strong>{("<span>"+d+"</span>") if d else ""}{b}</div></li>'
         o+=f'<div class="ph ph{n+1}"><p class="phn"><strong>{name}</strong><span>{yr}</span></p><ol>{li}</ol></div>'
     miss={k for k,v in ok.items() if v==i}-used
