@@ -71,6 +71,9 @@ URL.update({y:f'https://cap.rcpet.edu.tw/exam/{y}/{f}.pdf' for y,f in _f.items()
 ANS.update({y:f'https://cap.rcpet.edu.tw/exam/{y}/{y}P_Answer.pdf' for y in _f})
 for k,(les,tp,key,why,nt,ex,kw) in orig06.D.items(): O[k]=(key,why,nt);X[k]=(les,tp,ex)
 assert set(PG)==set(O) and len(O)==73
+import json
+KEY=json.load(open('answers.json'))  # 102 到 115 年各科官方參考答案
+assert all(KEY[str(y)]['社會'][n-1]==v[0] for (y,n),v in O.items())
 # 十年反覆出現的考點：名稱、一句提示、題目（由新到舊）
 REP=[
 ('抗戰與太平洋戰爭','先看年份：1937 年全面抗戰，1941 年底英、美參戰，1945 年結束',[(115,54),(114,22),(113,8),(111,41),(110,24),(109,63),(107,38)]),
