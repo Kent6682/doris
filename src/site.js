@@ -4,7 +4,7 @@ const go=$('#go');
 const PV=$('#v-paper');let openP=()=>{};
 const show=()=>{
   let h=location.hash.slice(1)||'home',at=null,v=null;if(h==='vary')h='quiz';
-  const u=h.match(/^u(\d+)$/),p=h.match(/^p(\d+s?-[a-z]+)$/);
+  const u=h.match(/^u(\d+)$/),p=h.match(/^p(\d+[a-z]?-[a-z]+)$/);
   if(u){at=document.getElementById(h);h='l'+u[1]}
   if(p&&[...go.options].some(o=>o.value===h)){v=PV;openP(p[1])}
   v=v||document.getElementById('v-'+h);

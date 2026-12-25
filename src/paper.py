@@ -1,7 +1,7 @@
 # 歷屆試題：一年一科一份考卷。原版頁面在 p/<年>-<科>-<頁>.webp（qtool/pages.py 產生），資料在 p/<年>-<科>.js
 import json,sol,orig
-SUBJ={'soc':('社會','社會科',70),'nat':('自然','自然科',70)}   # 代碼：(表格欄名, 全名, 分鐘)
-LB={'111s':'111 年國中教育會考參考試題本',102:'102 年試辦國中教育會考'}
+SUBJ={'soc':('社會','社會科',70),'nat':('自然','自然科',70),'chi':('國文','國文科',70)}   # 代碼：(表格欄名, 全名, 分鐘)
+LB={'105r':'105 年國中教育會考重考（新店高中考場）','111s':'111 年國中教育會考參考試題本',102:'102 年試辦國中教育會考'}
 PG=json.load(open('pages.json'))      # {"115-soc":[{w,h,q:[[題號,在頁面上的高度%],..]},..]}
 def build():
     P={}
@@ -31,7 +31,7 @@ CSS='''.lh .crumb a,.lh .th a{color:#fff}
 .pa{position:relative;align-self:stretch;display:grid;gap:14px;align-content:start}.aq{scroll-margin-top:64px}.ar{display:flex;align-items:center;gap:8px}.an{font:700 26px/1 "LXGW WenKai TC","Noto Sans TC",serif;color:var(--red);width:1.6em;flex:none}.ar button{width:54px;min-height:48px;border:1px solid var(--cob);border-radius:6px;background:var(--bg);color:var(--cob);font-weight:700;font-size:19px;cursor:pointer}.ar button:hover{background:var(--sky)}.ar button[aria-pressed=true]{background:var(--cob);color:var(--bg)}
 .aq details{border-top:3px solid var(--line);padding-top:4px}.aq.ok details{border-color:light-dark(#0f6b57,#6fd6bd)}.aq.no details{border-color:var(--red)}.aq summary{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:2px 8px;align-items:baseline;min-height:46px;padding:8px 0;cursor:pointer;list-style:none}.aq summary::-webkit-details-marker{display:none}.aq summary .an{width:auto}.aq summary em{font-style:normal;font-weight:700;font-size:15px}.aq.ok em{color:light-dark(#0f6b57,#6fd6bd)}.aq.no em{color:var(--red)}.aq summary i{font-style:normal;font-size:14px;color:var(--cob);text-decoration:underline}.aq summary i::before{content:"看詳解"}.aq [open] summary i::before{content:"收起"}
 .js .aq .sol{display:block;margin:4px 0 12px;padding:14px 18px}.so{list-style:none;padding:0;margin:10px 0;display:grid;gap:7px}.so li{display:grid;grid-template-columns:1.6em minmax(0,1fr);margin:0;color:var(--soft)}.so .ok{color:var(--ink);font-weight:500}.sol h4 small{font-size:14px;font-weight:500;color:var(--soft);margin-left:10px}
-.plist h4{margin:14px 0 6px}.plist .chips{margin:0}
+.pno{color:var(--soft);margin:12px 0 0}.plist h4{margin:14px 0 6px}.plist .chips{margin:0}
 @media(min-width:1000px){.pg:not(.dn) .pa{display:block}.pg:not(.dn) .aq{position:absolute;inset-inline:0;top:calc(var(--y) - 8px)}.dn .pim{position:sticky;top:var(--st,120px)}}
 @media(max-width:999px){.pg{grid-template-columns:minmax(0,1fr)}.pg:not(.dn) .pa{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}.pim .ozm{display:inline-block}}
 #v-paper .th{max-width:62em}#v-paper h2{text-wrap:pretty}

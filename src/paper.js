@@ -19,7 +19,7 @@ const stick=()=>$$('.dn .pim',PV).forEach(e=>e.style.setProperty('--st',Math.min
 const drawP=()=>{
   E('t').textContent=`${pd.lb}　${pd.f}`;
   E('i').textContent=`整份 ${pd.n} 題，考試時間 ${pd.min} 分鐘。看原版題本，在題目旁邊選答案，寫完再交卷。交卷後每一題都有詳解。`;
-  E('pg').innerHTML=pd.pages.map((p,i)=>`<section class="pg${ps.done?' dn':''}" aria-label="題本第 ${i+1} 頁"><div class="pim"><div class="osw"><img src="${p.src||`p/${pd.id}-${i+1}.webp`}" width="${p.w}" height="${p.h}" loading="${i<2?'eager':'lazy'}" alt="${pd.y} 年會考${pd.f}題本第 ${i+1} 頁原版畫面${p.q.length?`，第 ${p.q[0][0]} 到 ${p.q.at(-1)[0]} 題`:''}"></div><button type="button" class="ozm" aria-pressed="false">放大題目</button></div><div class="pa">${p.q.map(([n,y])=>rowP(n,y)).join('')}</div></section>`).join('');
+  E('pg').innerHTML=pd.pages.map((p,i)=>`<section class="pg${ps.done?' dn':''}" aria-label="題本第 ${i+1} 頁"><div class="pim"><div class="osw"><img src="${p.src||`p/${pd.id}-${i+1}.webp`}" width="${p.w}" height="${p.h}" loading="${i<2?'eager':'lazy'}" alt="${pd.y} 年會考${pd.f}題本第 ${i+1} 頁原版畫面${p.q.length?`，第 ${p.q[0][0]} 到 ${p.q.at(-1)[0]} 題`:''}"></div><button type="button" class="ozm" aria-pressed="false">放大題目</button></div><div class="pa">${p.q.map(([n,y])=>rowP(n,y)).join('')||'<p class="pno">這一頁是題組的選文，題目在下一頁。</p>'}</div></section>`).join('');
   const R=E('res');R.hidden=!ps.done;E('ask').hidden=true;
   if(ps.done){
     const g={},bad=nums().filter(n=>!pok(n));nums().forEach(n=>{const d=pd.q[n].d||pd.s;(g[d]??=[0,0])[1]++;if(pok(n))g[d][0]++});
