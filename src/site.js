@@ -2,12 +2,13 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const go=$('#go');
 const show=()=>{
-  let h=location.hash.slice(1)||'home';let v=document.getElementById('v-'+h);if(!v){h='home';v=$('#v-home')}
+  let h=location.hash.slice(1)||'home',at=$('#s-'+CSS.escape(h));let v=document.getElementById('v-'+h);if(!v){if(!at)h='home';v=$('#v-home')}
+  document.body.classList.toggle('inh',!['v-home','v-about'].includes(v.id));
   $$('.view').forEach(e=>e.classList.toggle('on',e===v));
   $$('.nl a').forEach(a=>a.classList.toggle('cur',a.hash==='#'+h));
-  go.value=h;scrollTo(0,0);
+  go.value=h;if(at)at.scrollIntoView();else scrollTo(0,0);
 };
-addEventListener('hashchange',show);
+/*HOME*/addEventListener('hashchange',show);
 go.addEventListener('change',()=>{location.hash=go.value});
 $$('.tb').forEach(b=>{const s=$('#f'+b.dataset.src+' svg');if(s){const c=s.cloneNode(true);c.removeAttribute('id');c.removeAttribute('role');c.setAttribute('aria-hidden','true');c.setAttribute('preserveAspectRatio','xMidYMid slice');b.append(c)}});
 $$('.tabs button').forEach(b=>b.addEventListener('click',()=>{
@@ -53,6 +54,10 @@ const draw=()=>{
     R.innerHTML=`<div class="qrg"><div><h3>成績</h3><p class="sc">${v.filter(right).length}／${v.length}</p><p>${ans.length<v.length?`有 ${v.length-ans.length} 題沒有作答，算答錯。`:''}${weak.length?'':'全部答對。'}</p></div><div><h3>各課答對情形</h3><ul class="qrl">${Object.keys(g).map(k=>`<li class="${g[k][0]<g[k][1]?'lo':''}"><span>${name(k)}</span><span class="pb"><i style="width:${g[k][0]/g[k][1]*100}%"></i></span><span>${g[k][0]}／${g[k][1]}</span></li>`).join('')}</ul></div><div><h3>建議回頭讀</h3>${weak.length?`<ul>${weak.sort((a,b)=>g[a][0]/g[a][1]-g[b][0]/g[b][1]).map(k=>`<li><a href="#l${k}">第 ${k} 課　${name(k)}</a></li>`).join('')}</ul>`:'<p>可以換另一個年度或課次再試。</p>'}</div></div>`;
   }
   save();
+  if(V.id==='v-quiz'){
+    $$('.pon').forEach(a=>{const q=qz.filter(x=>x.dataset.y===a.dataset.yr),k=q.filter(x=>x.id in S.b.p).length;$('small',a).textContent=k?`已答 ${k}／${q.length} 題`:`中國史 ${q.length} 題`});
+    const c=$('.cont'),k=Object.keys(S.b.p).length;c.hidden=!k||k>=qz.length;c.textContent=`接著寫中國史原題（已答 ${k}／${qz.length}）`;
+  }
 };
 $$('.op').forEach(b=>b.addEventListener('click',()=>{A()[b.closest('.qz').id]=+b.dataset.i;draw()}));
 $('.qyear',V).addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.y=b.dataset.y;S.w=false;draw()}});
@@ -63,6 +68,7 @@ $('.qsub',V).addEventListener('click',()=>{S.done=true;draw();$('.qres',V).scrol
 $('.qwrong',V).addEventListener('click',()=>{S.w=!S.w;draw()});
 $('.qre',V).addEventListener('click',()=>{wipe();draw()});
 if(V.id==='v-quiz')$$('a[data-q]').forEach(a=>a.addEventListener('click',()=>{S.l='';S.y='';S.w=false;draw();setTimeout(()=>$('#q'+a.dataset.q)?.scrollIntoView(),120)}));
+if(V.id==='v-quiz')$$('a[data-yr]').forEach(a=>a.addEventListener('click',()=>{S.y=a.dataset.yr;S.l='';S.w=false;draw()}));
 if(V.id==='v-quiz')$$('a[data-les]').forEach(a=>a.addEventListener('click',()=>{S.l=a.dataset.les;S.y='';S.w=false;draw()}));
 draw();
 };

@@ -54,4 +54,4 @@ def page(ic,L):
 <div class="full"><h3 class="big3">哪些原因造成哪一次交替</h3><p class="lgd"><i class="d2"></i>主要原因　<i class="d1"></i>次要原因　（本站依課程內容歸納）</p><div class="scroll">{mt}</div></div>
 <div class="full"><div class="fh"><h3>20 次交替，逐一看</h3><button type="button" class="hide" aria-pressed="false">遮住關鍵詞，自我測驗</button></div><div class="cards dys">{cd}</div></div>
 <div class="full"><div class="tri3"><div><h3>北方政權怎麼結束</h3><p>遼在 1125 年被金所滅；西夏在 1227 年被蒙古所滅；金在 1234 年亡於蒙古與南宋聯軍。三次都是被更強的鄰國取代。</p></div><div><h3>讀史料要小心</h3><p>前朝的歷史常由後來的朝代編寫。商紂王、隋煬帝的形象，可能有誇大的部分。會考會考你分辨「事實」和「評論」，111 年第 19 題就是例子。</p></div><div><h3>前朝教訓，後朝制度</h3><p>秦亡於嚴苛，漢初減輕賦役。唐亡於藩鎮，宋朝重文輕武。明太祖認為元末綱紀鬆弛、大臣權力過大，因此加強集權，藉胡惟庸案廢除宰相。後朝的制度，常是對前朝問題的回應。</p></div></div></div>
-<div class="pn"><a href="#home">← 主頁</a><a href="#chron">對照年表 →</a></div></section>'''
+<div class="pn"><a href="#history">← 中國史</a><a href="#chron">對照年表 →</a></div></section>'''

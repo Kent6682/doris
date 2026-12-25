@@ -153,7 +153,7 @@ def page(ic,L,EX):
     return original(ic,L,EX)+f'''<section class="view quizv" id="v-vary" data-key="hx-vary-1" data-title="變化題">{head(ic,L,'r','變化題','36 題改編題，不是會考原題。考點和歷屆原題相同，換了素材和問法，用來確認是真的懂，不是記得答案。請先做歷屆原題。',Q)}
 <div class="qzs">{out}</div>
 <div class="wrap"><p class="intro">標示「示意」的對話、信件和圖表是依史實編寫，不是真實史料。</p></div>
-<div class="pn"><a href="#quiz">← 歷屆原題</a><a href="#home">主頁</a></div></section>'''
+<div class="pn"><a href="#quiz">← 歷屆原題</a><a href="#history">中國史</a></div></section>'''
 def repeat():
     li=''.join(f'<li><strong>{t}</strong><span>{h}</span><div>'+''.join(f'<a href="#quiz" data-q="{y}-{n}">{y}-{n}</a>' for y,n in q)+f'</div><b>{len(q)} 題</b></li>' for t,h,q in orig.REP)
     return f'<div class="mt"><h2>十年反覆出現的考點</h2><p style="margin-top:12px">把範圍拉長到 106 到 115 年，共 {len(orig.O)} 題，這幾個考點至少出過 3 題。點題號可以直接看原題。</p><ul class="rep">{li}</ul></div>'
