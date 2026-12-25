@@ -117,27 +117,29 @@ Q=[
 ]
 assert len(Q)==36
 import orig
-def head(ic,L,sid,title,intro,items):
-    yb=''.join(f'<button type="button" data-y="{y}" aria-pressed="false">{y} 年<small>{sum(k[0]==y for k in items)} 題</small></button>' for y in range(111,116))
+def head(ic,L,sid,title,intro,items,ys=range(111,116)):
+    yb=''.join(f'<button type="button" data-y="{y}" aria-pressed="false">{y} 年<small>{sum(k[0]==y for k in items)} 題</small></button>' for y in ys)
     lo=''.join(f'<option value="{i}">第 {i} 課　{L[i]["nav"]}（{sum(k[2]==i for k in items)} 題）</option>' for i in range(1,13) if any(k[2]==i for k in items))
     return f'''<header class="lh"><div><h2>{title}</h2><p class="th">{intro}</p></div></header>
-<div class="qc2"><div class="qr"><span class="lab">年度</span><div class="seg qyear"><button type="button" data-y="" aria-pressed="true">全部<small>36 題</small></button>{yb}</div></div><div class="qr"><label class="lab" for="{sid}-les">課次</label><select class="qles" id="{sid}-les"><option value="">全部課次</option>{lo}</select></div><div class="qr"><span class="lab">方式</span><div class="seg qmode"><button type="button" data-m="p" aria-pressed="true">練習<small>選完就看詳解</small></button><button type="button" data-m="e" aria-pressed="false">考試<small>交卷才看詳解</small></button></div></div></div>
+<div class="qc2"><div class="qr"><span class="lab">年度</span><div class="seg qyear"><button type="button" data-y="" aria-pressed="true">全部<small>{len(items)} 題</small></button>{yb}</div></div><div class="qr"><label class="lab" for="{sid}-les">課次</label><select class="qles" id="{sid}-les"><option value="">全部課次</option>{lo}</select></div><div class="qr"><span class="lab">方式</span><div class="seg qmode"><button type="button" data-m="p" aria-pressed="true">練習<small>選完就看詳解</small></button><button type="button" data-m="e" aria-pressed="false">考試<small>交卷才看詳解</small></button></div></div></div>
 <div class="qbar" role="status"><span class="qstat"></span><span class="qpg"><i class="qpro"></i></span><button type="button" class="qsub" hidden>交卷</button><button type="button" class="qwrong" aria-pressed="false" hidden>只看錯題</button><button type="button" class="qre">重新作答</button></div>
 <div class="qres" tabindex="-1" hidden></div>'''
 def art(ic,L,pre,n,y,no,les,k,body,ops,key,why,ext,foot):
     return f'''<article class="qz" id="{pre}{y}-{no}" data-y="{y}" data-l="{les}" data-k="{k}"><header><span class="qn">{n}</span>{body[0]}<span class="ql">第 {les} 課　{L[les]["nav"]}</span></header>{body[1]}<ol class="ops">{ops}</ol><div class="sol"><h4>{ic('seal')}答案 {key}</h4><p>{why}</p>{keys.inq((y,no))}<p class="ext"><strong>延伸</strong>{ext}</p><p class="org">{foot}　<a href="#l{les}">回第 {les} 課</a></p></div></article>'''
 def original(ic,L,EX):
-    ext={(q[0],q[1]):q[10] for q in Q};top={(e[0],e[1]):e for e in EX};out=''
-    for n,q in enumerate(Q,1):
-        y,no,les=q[:3];key,why,nt=orig.O[(y,no)];k='ABCD'.index(key)
+    it=[(y,no,*v) for (y,no),v in orig.X.items()]
+    ext={(q[0],q[1]):q[10] for q in Q};top={(e[0],e[1]):e[4] for e in EX}
+    it+=[(q[0],q[1],q[2],top[(q[0],q[1])],ext[(q[0],q[1])]) for q in Q];assert {k[:2] for k in it}==set(orig.O)
+    out='';N=len(it);ys=range(110,116)
+    for n,(y,no,les,tp,ex) in enumerate(it,1):
+        key,why,nt=orig.O[(y,no)];k='ABCD'.index(key)
         ops=''.join(f'<li><button type="button" class="op" data-i="{i}" aria-pressed="false"><b class="lt2">{"ABCD"[i]}</b><span></span></button><p class="on2{" ok" if i==k else ""}">{"正解。" if i==k else ""}{t}</p></li>' for i,t in enumerate(nt))
-        out+=art(ic,L,'q',n,y,no,les,k,(f'<span class="qy">{y} 年會考社會科　第 {no} 題</span>',orig.shot(y,no)),ops,key,why,ext[(y,no)],f'考點：{top[(y,no)][4]}')
-    pdf=''.join(f'<a class="go" href="{orig.URL[y]}" target="_blank" rel="noopener">{y} 年題本</a>' for y in range(111,116))
-    an='、'.join(f'<a href="{orig.ANS[y]}" target="_blank" rel="noopener">{y} 年</a>' for y in range(111,116))
-    return f'''<section class="view quizv" id="v-quiz" data-key="hx-orig-1" data-title="歷屆原題">{head(ic,L,'q','歷屆原題　111 到 115 年','會考「中國與東亞」原題 36 題。題目直接看官方題本，在這裡選答案、計分、看詳解。詳解照原題的 A、B、C、D 逐一說明。',Q)}
-<div class="ohow"><p><strong>怎麼用</strong>先打開官方題本，和這一頁左右並排，或把題本印出來。看完原題，再回來選答案。</p><p>{pdf}</p></div>
+        out+=art(ic,L,'q',n,y,no,les,k,(f'<span class="qy">{y} 年會考社會科　第 {no} 題</span>',orig.shot(y,no)),ops,key,why,ex,f'考點：{tp}　{orig.link(y,no)}')
+    pdf='、'.join(f'<a href="{orig.URL[y]}" target="_blank" rel="noopener">{y} 年</a>' for y in ys)
+    an='、'.join(f'<a href="{orig.ANS[y]}" target="_blank" rel="noopener">{y} 年</a>' for y in ys)
+    return f'''<section class="view quizv" id="v-quiz" data-key="hx-orig-1" data-title="歷屆原題">{head(ic,L,'q','歷屆原題　110 到 115 年',f'會考「中國與東亞」原題 {N} 題。題目是官方題本的原版畫面，文字、圖和選項都沒有改。看完題目，在下面選 A、B、C、D。',it,ys)}
 <div class="qzs">{out}</div>
-<div class="wrap"><p class="intro">會考社會科是 54 題、70 分鐘，照比例，36 題大約 47 分鐘。36 題答案都已對照官方參考答案：{an}。題本與答案都來自<a href="{orig.HOME}" target="_blank" rel="noopener">官方歷屆試題頁</a>。作答紀錄只存在這台裝置的瀏覽器。做完想換個素材再練，可以做<a href="#vary">變化題</a>。</p></div>
+<div class="wrap"><p class="intro">111 年起，會考社會科是 54 題、70 分鐘。照這個速度，{N} 題大約 {round(N*70/54)} 分鐘。110 年題數較多，是 63 題。</p><p class="intro">官方題本：{pdf}。官方參考答案：{an}。{N} 題答案都已和官方答案核對。題目來源是國立臺灣師範大學心理與教育測驗研究發展中心，詳解由本站編寫。</p><p class="intro">作答紀錄只存在這台裝置的瀏覽器。做完想換個素材再練，可以做<a href="#vary">變化題</a>。</p></div>
 <div class="pn"><a href="#exam">← 考題分析</a><a href="#vary">變化題 →</a></div></section>'''
 def page(ic,L,EX):
     exk={(e[0],e[1]):e for e in EX};assert {(q[0],q[1],q[2]) for q in Q}=={(e[0],e[1],e[2]) for e in EX}

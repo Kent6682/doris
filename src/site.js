@@ -28,6 +28,7 @@ const mv=e=>{const g=e.target.closest?.('.br[data-t]');if(!g){tip.hidden=true;re
 document.addEventListener('pointermove',mv);document.addEventListener('pointerdown',mv);
 const quiz=V=>{
 const qz=$$('.qz',V),KEY=V.dataset.key;
+$$('.ozm',V).forEach(b=>b.addEventListener('click',()=>{const w=b.previousElementSibling.classList.toggle('big');b.setAttribute('aria-pressed',w);b.textContent=w?'縮回':'放大題目'}));
 let S={m:'p',b:{p:{},e:{}},done:false,y:'',l:'',w:false};
 try{const t=JSON.parse(localStorage.getItem(KEY));if(t?.b?.p&&t.b.e)S={...S,...t}}catch(e){}
 const A=()=>S.b[S.m];
