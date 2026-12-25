@@ -26,7 +26,8 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&rev(e
 const tip=$('#tip');
 const mv=e=>{const g=e.target.closest?.('.br[data-t]');if(!g){tip.hidden=true;return}tip.textContent=g.dataset.t;tip.hidden=false;tip.style.left=Math.min(e.clientX+12,innerWidth-170)+'px';tip.style.top=e.clientY-44+'px'};
 document.addEventListener('pointermove',mv);document.addEventListener('pointerdown',mv);
-const qz=$$('.qz'),KEY='hx-quiz-1';
+const quiz=V=>{
+const qz=$$('.qz',V),KEY=V.dataset.key;
 let S={m:'p',b:{p:{},e:{}},done:false,y:'',l:'',w:false};
 try{const t=JSON.parse(localStorage.getItem(KEY));if(t?.b?.p&&t.b.e)S={...S,...t}}catch(e){}
 const A=()=>S.b[S.m];
@@ -40,11 +41,11 @@ const draw=()=>{
     $$('.op',q).forEach((b,i)=>{const me=A()[q.id]===i,ok=i===+q.dataset.k;b.setAttribute('aria-pressed',me);b.disabled=o;b.classList.toggle('right',o&&ok);b.classList.toggle('wrong',o&&me&&!ok);$('em',b)?.remove();if(o&&(ok||me)){const e=document.createElement('em');e.textContent=ok?(me?'答對':'正解'):'你的答案';b.append(e)}});
   });
   const seen=v.filter(rev),good=seen.filter(right).length;
-  $('#qstat').textContent=S.m==='p'||S.done?`已答 ${ans.length}／${v.length} 題，答對 ${good} 題`:`已答 ${ans.length}／${v.length} 題`;
-  $('#qpro').style.width=(v.length?ans.length/v.length*100:0)+'%';
-  $('#qsub').hidden=S.m!=='e'||S.done;$('#qwrong').hidden=!seen.some(q=>!right(q));$('#qwrong').setAttribute('aria-pressed',S.w);$('#qwrong').textContent=S.w?'顯示全部':'只看錯題';
-  $$('#qyear button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.y===S.y));$$('#qmode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.m));$('#qles').value=S.l;
-  const R=$('#qres'),fin=v.length&&(S.m==='e'?S.done:ans.length===v.length);R.hidden=!fin;
+  $('.qstat',V).textContent=S.m==='p'||S.done?`已答 ${ans.length}／${v.length} 題，答對 ${good} 題`:`已答 ${ans.length}／${v.length} 題`;
+  $('.qpro',V).style.width=(v.length?ans.length/v.length*100:0)+'%';
+  $('.qsub',V).hidden=S.m!=='e'||S.done;$('.qwrong',V).hidden=!seen.some(q=>!right(q));$('.qwrong',V).setAttribute('aria-pressed',S.w);$('.qwrong',V).textContent=S.w?'顯示全部':'只看錯題';
+  $$('.qyear button',V).forEach(b=>b.setAttribute('aria-pressed',b.dataset.y===S.y));$$('.qmode button',V).forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.m));$('.qles',V).value=S.l;
+  const R=$('.qres',V),fin=v.length&&(S.m==='e'?S.done:ans.length===v.length);R.hidden=!fin;
   if(fin){
     const g={};v.forEach(q=>{const k=q.dataset.l;(g[k]??=[0,0])[1]++;if(right(q))g[k][0]++});
     const name=k=>$('#v-l'+k).dataset.title,weak=Object.keys(g).filter(k=>g[k][0]<g[k][1]);
@@ -53,14 +54,16 @@ const draw=()=>{
   save();
 };
 $$('.op').forEach(b=>b.addEventListener('click',()=>{A()[b.closest('.qz').id]=+b.dataset.i;draw()}));
-$('#qyear').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.y=b.dataset.y;S.w=false;draw()}});
-$('#qles').addEventListener('change',e=>{S.l=e.target.value;S.w=false;draw()});
+$('.qyear',V).addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.y=b.dataset.y;S.w=false;draw()}});
+$('.qles',V).addEventListener('change',e=>{S.l=e.target.value;S.w=false;draw()});
 const wipe=()=>{qz.filter(inn).forEach(q=>delete A()[q.id]);if(S.m==='e')S.done=false;S.w=false};
-$('#qmode').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.m!==S.m){S.m=b.dataset.m;S.w=false;draw()}});
-$('#qsub').addEventListener('click',()=>{S.done=true;draw();$('#qres').scrollIntoView({block:'start'});$('#qres').focus({preventScroll:true})});
-$('#qwrong').addEventListener('click',()=>{S.w=!S.w;draw()});
-$('#qre').addEventListener('click',()=>{wipe();draw()});
-$$('a[data-les]').forEach(a=>a.addEventListener('click',()=>{S.l=a.dataset.les;S.y='';S.w=false;draw()}));
+$('.qmode',V).addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.m!==S.m){S.m=b.dataset.m;S.w=false;draw()}});
+$('.qsub',V).addEventListener('click',()=>{S.done=true;draw();$('.qres',V).scrollIntoView({block:'start'});$('.qres',V).focus({preventScroll:true})});
+$('.qwrong',V).addEventListener('click',()=>{S.w=!S.w;draw()});
+$('.qre',V).addEventListener('click',()=>{wipe();draw()});
+if(V.id==='v-quiz')$$('a[data-les]').forEach(a=>a.addEventListener('click',()=>{S.l=a.dataset.les;S.y='';S.w=false;draw()}));
+draw();
+};
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 $$('.tline').forEach(T=>{
   const btn=$('.srt',T),box=$('.sgame',T),phs=$('.phs',T),hid=$('.hide',T);
@@ -80,6 +83,6 @@ $$('.tline').forEach(T=>{
   };
   btn.addEventListener('click',()=>{const on=box.hidden;box.hidden=!on;phs.hidden=on;hid.hidden=on;btn.setAttribute('aria-pressed',on);btn.textContent=on?'回到時間線':'先後排一排';if(on)deal()});
 });
-draw();
+$$('.quizv').forEach(quiz);
 show();
 }

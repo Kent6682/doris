@@ -116,24 +116,38 @@ Q=[
  '1937 年中日戰爭爆發時，日本和英、美還沒有開戰，所以沒有直接占領公共租界。1941 年 12 月日本偷襲珍珠港，同時向英、美宣戰，日軍立即進占上海公共租界。','判斷依據是「英、美僑民成為敵國人民」，和 111 年第 41 題的考法相同。'),
 ]
 assert len(Q)==36
-SRC={111:('官方試題本','https://cap.rcpet.edu.tw/exam/111/111P_Society.pdf'),112:('官方試題本','https://cap.rcpet.edu.tw/exam/112/112P_Society.pdf'),113:('官方試題本','https://cap.rcpet.edu.tw/exam/113/113P_Society.pdf'),114:('114 年試題整理','https://vocus.cc/article/6b1e10f1fd897800018ab806'),115:('115 年試題','https://blog.ehanlin.com.tw/wp-content/uploads/2026/05/115年會考_試題卷社會-翰林-f8fe97b7.pdf')}
+import orig
+def head(ic,L,sid,title,intro,items):
+    yb=''.join(f'<button type="button" data-y="{y}" aria-pressed="false">{y} 年<small>{sum(k[0]==y for k in items)} 題</small></button>' for y in range(111,116))
+    lo=''.join(f'<option value="{i}">第 {i} 課　{L[i]["nav"]}（{sum(k[2]==i for k in items)} 題）</option>' for i in range(1,13) if any(k[2]==i for k in items))
+    return f'''<header class="lh"><div><h2>{title}</h2><p class="th">{intro}</p></div></header>
+<div class="qc2"><div class="qr"><span class="lab">年度</span><div class="seg qyear"><button type="button" data-y="" aria-pressed="true">全部<small>36 題</small></button>{yb}</div></div><div class="qr"><label class="lab" for="{sid}-les">課次</label><select class="qles" id="{sid}-les"><option value="">全部課次</option>{lo}</select></div><div class="qr"><span class="lab">方式</span><div class="seg qmode"><button type="button" data-m="p" aria-pressed="true">練習<small>選完就看詳解</small></button><button type="button" data-m="e" aria-pressed="false">考試<small>交卷才看詳解</small></button></div></div></div>
+<div class="qbar" role="status"><span class="qstat"></span><span class="qpg"><i class="qpro"></i></span><button type="button" class="qsub" hidden>交卷</button><button type="button" class="qwrong" aria-pressed="false" hidden>只看錯題</button><button type="button" class="qre">重新作答</button></div>
+<div class="qres" tabindex="-1" hidden></div>'''
+def art(ic,L,pre,n,y,no,les,k,body,ops,key,why,ext,foot):
+    return f'''<article class="qz" id="{pre}{y}-{no}" data-y="{y}" data-l="{les}" data-k="{k}"><header><span class="qn">{n}</span>{body[0]}<span class="ql">第 {les} 課　{L[les]["nav"]}</span></header>{body[1]}<ol class="ops">{ops}</ol><div class="sol"><h4>{ic('seal')}答案 {key}</h4><p>{why}</p>{keys.inq((y,no))}<p class="ext"><strong>延伸</strong>{ext}</p><p class="org">{foot}　<a href="#l{les}">回第 {les} 課</a></p></div></article>'''
+def original(ic,L,EX):
+    ext={(q[0],q[1]):q[10] for q in Q};top={(e[0],e[1]):e for e in EX};out=''
+    for n,q in enumerate(Q,1):
+        y,no,les=q[:3];key,why,nt=orig.O[(y,no)];k='ABCD'.index(key)
+        ops=''.join(f'<li><button type="button" class="op" data-i="{i}" aria-pressed="false"><b class="lt2">{"ABCD"[i]}</b><span></span></button><p class="on2{" ok" if i==k else ""}">{"正解。" if i==k else ""}{t}</p></li>' for i,t in enumerate(nt))
+        out+=art(ic,L,'q',n,y,no,les,k,(f'<span class="qy">{y} 年會考社會科　第 {no} 題</span>',orig.shot(y,no)),ops,key,why,ext[(y,no)],f'考點：{top[(y,no)][4]}')
+    pdf=''.join(f'<a class="go" href="{orig.URL[y]}" target="_blank" rel="noopener">{y} 年題本</a>' for y in range(111,116))
+    an='、'.join(f'<a href="{orig.ANS[y]}" target="_blank" rel="noopener">{y} 年</a>' for y in range(111,116))
+    return f'''<section class="view quizv" id="v-quiz" data-key="hx-orig-1" data-title="歷屆原題">{head(ic,L,'q','歷屆原題　111 到 115 年','會考「中國與東亞」原題 36 題。題目直接看官方題本，在這裡選答案、計分、看詳解。詳解照原題的 A、B、C、D 逐一說明。',Q)}
+<div class="ohow"><p><strong>怎麼用</strong>先打開官方題本，和這一頁左右並排，或把題本印出來。看完原題，再回來選答案。</p><p>{pdf}</p></div>
+<div class="qzs">{out}</div>
+<div class="wrap"><p class="intro">會考社會科是 54 題、70 分鐘，照比例，36 題大約 47 分鐘。36 題答案都已對照官方參考答案：{an}。題本與答案都來自<a href="{orig.HOME}" target="_blank" rel="noopener">官方歷屆試題頁</a>。作答紀錄只存在這台裝置的瀏覽器。做完想換個素材再練，可以做<a href="#vary">變化題</a>。</p></div>
+<div class="pn"><a href="#exam">← 考題分析</a><a href="#vary">變化題 →</a></div></section>'''
 def page(ic,L,EX):
     exk={(e[0],e[1]):e for e in EX};assert {(q[0],q[1],q[2]) for q in Q}=={(e[0],e[1],e[2]) for e in EX}
-    from collections import Counter
-    cnt=Counter(q[8] for q in Q);print('答案分布',dict(cnt))
     out=''
     for n,q in enumerate(Q,1):
         y,no,les,stem,mat,ask,ok,bad,key,why,ext=q[:11]
         k='ABCD'.index(key);ops=list(bad);ops.insert(k,ok)
         o=''.join(f'<li><button type="button" class="op" data-i="{i}" aria-pressed="false"><b class="lt2">{"ABCD"[i]}</b><span>{t}</span></button><p class="on2{" ok" if i==k else ""}">{"正解。" if i==k else ""}{w}</p></li>' for i,(t,w) in enumerate(ops))
-        name,url=SRC[y]
-        out+=f'''<article class="qz" id="q{y}-{no}" data-y="{y}" data-l="{les}" data-k="{k}"><header><span class="qn">{n}</span><span class="qy">{y} 年會考第 {no} 題考點</span><span class="ql">第 {les} 課　{L[les]["nav"]}</span></header><p class="st">{stem}</p>{mat}<p class="ak">{ask}</p><ol class="ops">{o}</ol><div class="sol"><h4>{ic('seal')}答案 {key}</h4><p>{why}</p>{keys.inq((y,no))}<p class="ext"><strong>延伸</strong>{ext}</p><p class="org">原題素材：{exk[(y,no)][3]}。　<a href="{url}">看{name}</a>　<a href="#l{les}">回第 {les} 課</a></p></div></article>'''
-    yb=''.join(f'<button type="button" data-y="{y}" aria-pressed="false">{y} 年<small>{sum(q[0]==y for q in Q)} 題</small></button>' for y in range(111,116))
-    lo=''.join(f'<option value="{i}">第 {i} 課　{L[i]["nav"]}（{sum(q[2]==i for q in Q)} 題）</option>' for i in range(1,13) if any(q[2]==i for q in Q))
-    return f'''<section class="view" id="v-quiz" data-title="複習考"><header class="lh"><div><h2>近 5 年考點複習考</h2><p class="th">36 題，依 111 到 115 年會考「中國與東亞」的每一題考點重新編寫，附答案、逐一選項說明和延伸重點。題目文字不是原題，想練原題可以點每題下方的連結。</p></div></header>
-<div class="qc2"><div class="qr"><span class="lab">年度</span><div class="seg" id="qyear"><button type="button" data-y="" aria-pressed="true">全部<small>36 題</small></button>{yb}</div></div><div class="qr"><label class="lab" for="qles">課次</label><select id="qles"><option value="">全部課次</option>{lo}</select></div><div class="qr"><span class="lab">方式</span><div class="seg" id="qmode"><button type="button" data-m="p" aria-pressed="true">練習<small>選完就看詳解</small></button><button type="button" data-m="e" aria-pressed="false">考試<small>交卷才看詳解</small></button></div></div></div>
-<div class="qbar" role="status"><span id="qstat"></span><span class="qpg"><i id="qpro"></i></span><button type="button" id="qsub" hidden>交卷</button><button type="button" id="qwrong" aria-pressed="false" hidden>只看錯題</button><button type="button" id="qre">重新作答</button></div>
-<div id="qres" class="qres" tabindex="-1" hidden></div>
+        out+=art(ic,L,'r',n,y,no,les,k,(f'<span class="qy vy">改編題</span><span class="ql">考點來自 {y} 年第 {no} 題</span>',f'<p class="st">{stem}</p>{mat}<p class="ak">{ask}</p>'),o,key,why,ext,f'原題素材：{exk[(y,no)][3]}。')
+    return original(ic,L,EX)+f'''<section class="view quizv" id="v-vary" data-key="hx-vary-1" data-title="變化題">{head(ic,L,'r','變化題','36 題改編題，不是會考原題。考點和歷屆原題相同，換了素材和問法，用來確認是真的懂，不是記得答案。請先做歷屆原題。',Q)}
 <div class="qzs">{out}</div>
-<div class="wrap"><p class="intro">會考社會科是 54 題、70 分鐘，照比例，36 題大約 47 分鐘。標示「示意」的對話、信件和圖表是依史實編寫，不是真實史料。作答紀錄只存在這台裝置的瀏覽器。</p></div>
-<div class="pn"><a href="#exam">← 考題分析</a><a href="#home">主頁</a></div></section>'''
+<div class="wrap"><p class="intro">標示「示意」的對話、信件和圖表是依史實編寫，不是真實史料。</p></div>
+<div class="pn"><a href="#quiz">← 歷屆原題</a><a href="#home">主頁</a></div></section>'''
