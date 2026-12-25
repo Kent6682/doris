@@ -44,7 +44,9 @@ K={
 (115,53):[('1928–1937 年','十年建設'),('法幣、關稅自主','國民政府的財政改革'),('十大建設','1970 年代的臺灣')],
 (115,54):[('1941 年 12 月','太平洋戰爭爆發'),('租界被日軍接管','日本與英、美開戰'),('東亞民族解放、共榮圈','日本戰時的宣傳')],
 }
-assert len(K)==43
+import orig06
+K.update({k:v[6] for k,v in orig06.D.items()})
+assert len(K)==73
 def inq(k): return '<div class="kws"><p><strong>看到關鍵字 → 想到什麼</strong></p><dl>'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in K[k])+'</dl></div>'
 def page(ic,L,EX):
     out=''

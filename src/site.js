@@ -62,6 +62,7 @@ $('.qmode',V).addEventListener('click',e=>{const b=e.target.closest('button');if
 $('.qsub',V).addEventListener('click',()=>{S.done=true;draw();$('.qres',V).scrollIntoView({block:'start'});$('.qres',V).focus({preventScroll:true})});
 $('.qwrong',V).addEventListener('click',()=>{S.w=!S.w;draw()});
 $('.qre',V).addEventListener('click',()=>{wipe();draw()});
+if(V.id==='v-quiz')$$('a[data-q]').forEach(a=>a.addEventListener('click',()=>{S.l='';S.y='';S.w=false;draw();setTimeout(()=>$('#q'+a.dataset.q)?.scrollIntoView(),120)}));
 if(V.id==='v-quiz')$$('a[data-les]').forEach(a=>a.addEventListener('click',()=>{S.l=a.dataset.les;S.y='';S.w=false;draw()}));
 draw();
 };

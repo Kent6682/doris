@@ -1,6 +1,6 @@
 import pymupdf,re,json
 R={}
-for y in range(110,116):
+for y in range(106,116):
     d=pymupdf.open(f'{y}.pdf');qs=[];foot=[];grp=[]
     for pi,p in enumerate(d):
         for b in p.get_text('dict')['blocks']:

@@ -130,16 +130,17 @@ def original(ic,L,EX):
     it=[(y,no,*v) for (y,no),v in orig.X.items()]
     ext={(q[0],q[1]):q[10] for q in Q};top={(e[0],e[1]):e[4] for e in EX}
     it+=[(q[0],q[1],q[2],top[(q[0],q[1])],ext[(q[0],q[1])]) for q in Q];assert {k[:2] for k in it}==set(orig.O)
-    out='';N=len(it);ys=range(110,116)
+    it.sort(key=lambda k:(-k[0],k[1]))
+    out='';N=len(it);ys=range(115,105,-1)
     for n,(y,no,les,tp,ex) in enumerate(it,1):
         key,why,nt=orig.O[(y,no)];k='ABCD'.index(key)
         ops=''.join(f'<li><button type="button" class="op" data-i="{i}" aria-pressed="false"><b class="lt2">{"ABCD"[i]}</b><span></span></button><p class="on2{" ok" if i==k else ""}">{"正解。" if i==k else ""}{t}</p></li>' for i,t in enumerate(nt))
         out+=art(ic,L,'q',n,y,no,les,k,(f'<span class="qy">{y} 年會考社會科　第 {no} 題</span>',orig.shot(y,no)),ops,key,why,ex,f'考點：{tp}　{orig.link(y,no)}')
     pdf='、'.join(f'<a href="{orig.URL[y]}" target="_blank" rel="noopener">{y} 年</a>' for y in ys)
     an='、'.join(f'<a href="{orig.ANS[y]}" target="_blank" rel="noopener">{y} 年</a>' for y in ys)
-    return f'''<section class="view quizv" id="v-quiz" data-key="hx-orig-1" data-title="歷屆原題">{head(ic,L,'q','歷屆原題　110 到 115 年',f'會考「中國與東亞」原題 {N} 題。題目是官方題本的原版畫面，文字、圖和選項都沒有改。看完題目，在下面選 A、B、C、D。',it,ys)}
+    return f'''<section class="view quizv" id="v-quiz" data-key="hx-orig-1" data-title="歷屆原題">{head(ic,L,'q','歷屆原題　106 到 115 年',f'會考「中國與東亞」原題 {N} 題，由新到舊排列。題目是官方題本的原版畫面，文字、圖和選項都沒有改。看完題目，在下面選 A、B、C、D。',it,ys)}
 <div class="qzs">{out}</div>
-<div class="wrap"><p class="intro">111 年起，會考社會科是 54 題、70 分鐘。照這個速度，{N} 題大約 {round(N*70/54)} 分鐘。110 年題數較多，是 63 題。</p><p class="intro">官方題本：{pdf}。官方參考答案：{an}。{N} 題答案都已和官方答案核對。題目來源是國立臺灣師範大學心理與教育測驗研究發展中心，詳解由本站編寫。</p><p class="intro">作答紀錄只存在這台裝置的瀏覽器。做完想換個素材再練，可以做<a href="#vary">變化題</a>。</p></div>
+<div class="wrap"><p class="intro">111 年起是 108 課綱的考題，社會科 54 題、70 分鐘，一題大約 1 分 20 秒。106 到 110 年是舊課綱，每年 63 題，適合當加練。106 年題本上的粉紅色字是官方檔案原本的浮水印。</p><p class="intro">官方題本：{pdf}。官方參考答案：{an}。{N} 題答案都已和官方答案核對。題目來源是國立臺灣師範大學心理與教育測驗研究發展中心，詳解由本站編寫。</p><p class="intro">作答紀錄只存在這台裝置的瀏覽器。做完想換個素材再練，可以做<a href="#vary">變化題</a>。</p></div>
 <div class="pn"><a href="#exam">← 考題分析</a><a href="#vary">變化題 →</a></div></section>'''
 def page(ic,L,EX):
     exk={(e[0],e[1]):e for e in EX};assert {(q[0],q[1],q[2]) for q in Q}=={(e[0],e[1],e[2]) for e in EX}
@@ -153,3 +154,6 @@ def page(ic,L,EX):
 <div class="qzs">{out}</div>
 <div class="wrap"><p class="intro">標示「示意」的對話、信件和圖表是依史實編寫，不是真實史料。</p></div>
 <div class="pn"><a href="#quiz">← 歷屆原題</a><a href="#home">主頁</a></div></section>'''
+def repeat():
+    li=''.join(f'<li><strong>{t}</strong><span>{h}</span><div>'+''.join(f'<a href="#quiz" data-q="{y}-{n}">{y}-{n}</a>' for y,n in q)+f'</div><b>{len(q)} 題</b></li>' for t,h,q in orig.REP)
+    return f'<div class="mt"><h2>十年反覆出現的考點</h2><p style="margin-top:12px">把範圍拉長到 106 到 115 年，共 {len(orig.O)} 題，這幾個考點至少出過 3 題。點題號可以直接看原題。</p><ul class="rep">{li}</ul></div>'
