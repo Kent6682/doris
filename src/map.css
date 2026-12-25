@@ -1,0 +1,18 @@
+.map{--sea:light-dark(#dfe9f7,#0b1536);--lnd:light-dark(#f7f5ee,#2a3357);--cst:light-dark(#4a5375,#a9b4dc);--mk:light-dark(#10183a,#fff);--hal:light-dark(#fff,#0b1536);display:block;width:100%;height:auto;background:var(--sea);overflow:hidden}
+.map .ld{fill:var(--lnd)}.map .coast{fill:none;stroke:var(--cst);stroke-width:1.5}
+.map .r{stroke-width:2;stroke-dasharray:7 4;stroke-linejoin:round}
+.map .a{fill:light-dark(#8fb0f5,#2f55c8);stroke:light-dark(#1c3fae,#9db7ff)}
+.map .b{fill:light-dark(#f2a08f,#a83a2c);stroke:light-dark(#c8281a,#ff8574)}
+.map .c{fill:light-dark(#f3d06b,#7d5c00);stroke:light-dark(#8a6100,#f3cc5c)}
+.map .d{fill:light-dark(#7fc9b5,#1a7561);stroke:light-dark(#0f6b57,#6fd6bd)}
+.map .e{fill:light-dark(#c9c4d6,#5d5878);stroke:light-dark(#5a5375,#c9c4e0)}
+.map .riv{fill:none;stroke:light-dark(#3f78c9,#8fb6ff);stroke-width:2.5;stroke-linecap:round;opacity:.75}
+.map .wall{fill:none;stroke:var(--mk);stroke-width:5;stroke-dasharray:6 4}
+.map text{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;fill:var(--mk);paint-order:stroke;stroke:var(--hal);stroke-width:5px;stroke-linejoin:round;font-weight:500}
+.map .rg{font-size:28px;font-weight:700}.map .rg .yr{font-size:19px;font-weight:500}.map .pl{font-size:21px}.map .wt{font-size:19px;fill:light-dark(#1d4f9e,#a9c6ff)}.map .wy{font-size:21px;font-weight:700;fill:light-dark(#a51f12,#ffb3a8)}
+.map .way{fill:none;stroke-width:4;stroke-linecap:round;stroke:var(--mk);color:var(--mk)}
+.map .trade{stroke:light-dark(#7a3d00,#ffd27a)}.map .sea{stroke-dasharray:11 8}.map .army{stroke-width:7;stroke:light-dark(#1c3fae,#cfdcff)}.map .army2{stroke-width:7;stroke:light-dark(#a51f12,#ff9d8e)}
+.map .dot{fill:var(--mk);stroke:var(--hal);stroke-width:2}.map .cap{fill:var(--hal);stroke:var(--mk);stroke-width:3}.map .capi{fill:var(--mk)}.map .bat{stroke:var(--mk);stroke-width:4;fill:none}
+.map .yy{fill:url(#hat);stroke:light-dark(#a51f12,#ffb3a8)}
+.map .h{fill-opacity:.6}.map .p1{fill:light-dark(#1c3fae,#9db7ff)}.map .p2{fill:light-dark(#0f6b57,#6fd6bd)}.map .p3{fill:light-dark(#8a6100,#f3cc5c)}.map .p4{fill:light-dark(#c8281a,#ff8574)}
+.map .dot.p1,.map .dot.p2,.map .dot.p3,.map .dot.p4{r:8px}
