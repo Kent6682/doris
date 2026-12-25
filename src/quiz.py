@@ -157,7 +157,7 @@ def page(ic,L,EX):
     ys=range(115,105,-1);pdf='、'.join(f'<a href="{orig.URL[y]}" target="_blank" rel="noopener">{y} 年</a>' for y in ys);an='、'.join(f'<a href="{orig.ANS[y]}" target="_blank" rel="noopener">{y} 年</a>' for y in ys)
     return f'''<section class="view" id="v-quiz" data-title="單元練習"><header class="lh"><div><h2>中國史單元練習</h2><p class="th">讀完一課，就練那一課的題目，選完答案馬上看詳解。共 {N} 題會考原題和 {M} 題變化題。想照年度寫整份考卷，請到<a href="#papers">歷屆試題</a>。</p></div><div class="side"><p class="cnt"><strong id="uall">0</strong>題已答，共 {N+M} 題</p></div></header>
 <div class="wrap"><ol class="ulist">{li}</ol><div class="uwr" hidden><h3>答錯的題目</h3><p>點題號回到那一題，重看詳解。</p><p class="chips"></p></div></div>
-<div class="wrap alt"><p class="intro">會考原題的官方題本：{pdf}。官方參考答案：{an}。答案都已和官方答案核對，詳解由本站編寫。題目來源是國立臺灣師範大學心理與教育測驗研究發展中心。</p><p class="intro">作答紀錄只存在這台裝置的瀏覽器，和歷屆試題的紀錄分開。</p></div>
+<div class="wrap alt"><p class="intro">會考原題的官方題本：{pdf}。官方參考答案：{an}。答案都已和官方答案核對，詳解由本站編寫，尚未經教師審閱。題目來源是國立臺灣師範大學心理與教育測驗研究發展中心。</p><p class="intro">作答紀錄只存在這台裝置的瀏覽器，和歷屆試題的紀錄分開。</p></div>
 <div class="pn"><a href="#exam">← 考題分析</a><a href="#papers">歷屆試題 →</a></div></section>'''
 def les(y,n): return orig.X[(y,n)][0] if (y,n) in orig.X else next(q[2] for q in Q if q[:2]==(y,n))
 def repeat():

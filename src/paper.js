@@ -19,7 +19,7 @@ const stick=()=>$$('.dn .pim',PV).forEach(e=>e.style.setProperty('--st',Math.min
 const drawP=()=>{
   E('t').textContent=`${pd.lb}　${pd.f}`;
   E('i').textContent=`整份 ${pd.n} 題，考試時間 ${pd.min} 分鐘。看原版題本，在題目旁邊選答案，寫完再交卷。交卷後每一題都有詳解。`;
-  E('pg').innerHTML=pd.pages.map((p,i)=>`<section class="pg${ps.done?' dn':''}" aria-label="題本第 ${i+1} 頁"><div class="pim"><div class="osw"><img src="p/${pd.id}-${i+1}.webp" width="${p.w}" height="${p.h}" loading="${i<2?'eager':'lazy'}" alt="${pd.y} 年會考${pd.f}題本第 ${i+1} 頁原版畫面，第 ${p.q[0]?.[0]} 到 ${p.q.at(-1)?.[0]} 題"></div><button type="button" class="ozm" aria-pressed="false">放大題目</button></div><div class="pa">${p.q.map(([n,y])=>rowP(n,y)).join('')}</div></section>`).join('');
+  E('pg').innerHTML=pd.pages.map((p,i)=>`<section class="pg${ps.done?' dn':''}" aria-label="題本第 ${i+1} 頁"><div class="pim"><div class="osw"><img src="${p.src||`p/${pd.id}-${i+1}.webp`}" width="${p.w}" height="${p.h}" loading="${i<2?'eager':'lazy'}" alt="${pd.y} 年會考${pd.f}題本第 ${i+1} 頁原版畫面${p.q.length?`，第 ${p.q[0][0]} 到 ${p.q.at(-1)[0]} 題`:''}"></div><button type="button" class="ozm" aria-pressed="false">放大題目</button></div><div class="pa">${p.q.map(([n,y])=>rowP(n,y)).join('')}</div></section>`).join('');
   const R=E('res');R.hidden=!ps.done;E('ask').hidden=true;
   if(ps.done){
     const g={},bad=nums().filter(n=>!pok(n));nums().forEach(n=>{const d=pd.q[n].d||pd.s;(g[d]??=[0,0])[1]++;if(pok(n))g[d][0]++});
@@ -27,7 +27,7 @@ const drawP=()=>{
     R.innerHTML=`<div class="qrg"><div><h3>成績</h3><p class="sc">${pd.n-bad.length}／${pd.n}</p><p>${ps.t?`用時 ${Math.max(1,Math.round(ps.t/60))} 分鐘。`:''}${pn()<pd.n?`有 ${pd.n-pn()} 題沒有作答，算答錯。`:''}</p><h3>各科答對情形</h3><ul class="qrl">${Object.entries(g).map(([d,[a,b]])=>`<li class="${a<b?'lo':''}"><span>${esc(d)}</span><span class="pb"><i style="width:${a/b*100}%"></i></span><span>${a}／${b}</span></li>`).join('')}</ul></div><div class="plist"><h3>${bad.length?'答錯的考點':'全部答對'}</h3>${bad.length?'<p>點一下看那一題的詳解。</p>'+by.map(([d,q])=>`<h4>${esc(d)}</h4><p class="chips">${q.map(n=>`<button type="button" data-g="${n}"><b>${n}</b>${esc(pd.q[n].t||'')}</button>`).join('')}</p>`).join(''):'<p>可以換一個年度再試。</p>'}</div></div>`;
   }
   const sj=pd.id.split('-')[1],all=$$('.pon').map(a=>a.dataset.p).filter(i=>i.endsWith(sj)),nx=all[all.indexOf(pd.id)+1],x=E('nx');x.hidden=!nx;if(nx){x.href='#p'+nx;x.textContent=$(`.pon[data-p="${nx}"]`).dataset.n+' →'}
-  E('src').innerHTML=`題目來源：國立臺灣師範大學心理與教育測驗研究發展中心，<a href="${esc(pd.src)}" target="_blank" rel="noopener">官方題本</a>、<a href="${esc(pd.ans)}" target="_blank" rel="noopener">官方參考答案</a>。答案都已和官方答案核對，詳解由本站編寫。${esc(pd.note||'')}作答紀錄只存在這台裝置的瀏覽器，和單元練習的紀錄分開。`;
+  E('src').innerHTML=`題目來源：國立臺灣師範大學心理與教育測驗研究發展中心，<a href="${esc(pd.src)}" target="_blank" rel="noopener">官方題本</a>、<a href="${esc(pd.ans)}" target="_blank" rel="noopener">官方參考答案</a>。答案都已和官方答案核對。詳解由本站編寫，尚未經教師審閱，有疑問請以課本和老師為準。${esc(pd.note||'')}作答紀錄只存在這台裝置的瀏覽器，和單元練習的紀錄分開。`;
   barP();stick();
 };
 openP=async id=>{
